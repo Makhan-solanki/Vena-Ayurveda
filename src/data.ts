@@ -1,27 +1,88 @@
 export const product = {
-  name: 'The Daily Ritual',
-  label: 'A botanical blend',
-  price: 1299,
-  compareAtPrice: 1599,
-  description:
-    'A considered addition to your everyday routine. Product format, composition and directions will be updated with client-approved details.',
-  size: 'Client details pending',
-  image:
-    'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1400&q=88',
-  botanicalImage:
-    'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1200&q=85',
+  name: 'Rasnadi Modak Leha',
+  label: 'Ayurvedic Medicine',
+  badge: 'Special New Pack',
+  // TODO: client se price confirm karna hai
+  price: null as number | null,
+  description: 'A traditional Ayurvedic leha for joint pain and back pain.',
+  format: 'Leha (herbal paste)',
+  // TODO: client se pack size confirm karna hai
+  packSize: 'To be confirmed',
+  size: 'Pack size: to be confirmed',
+  usageNote: 'Ingredients and dosage as printed on the pack.',
+  caution: 'Use as directed by an Ayurvedic physician. Read the label before use.',
+  image: '/vana/product-flatlay.jpg',
+  imageAlt: 'Rasnadi Modak Leha pack by Vana, seen from above on a jute mat with bowls of herbs and purple flowers',
+  botanicalImage: '/vana/herbs.jpg',
+  botanicalImageAlt: 'Herbal powder in a wooden bowl with dried roots, purple flowers and a brass mortar and pestle',
+}
+
+export const images = {
+  hero: { src: '/vana/product-hero.jpg', alt: 'Rasnadi Modak Leha pack by Vana on a stone, with herbs, dried roots, flowers and green leaves' },
+  flatlay: { src: product.image, alt: product.imageAlt },
+  herbs: { src: product.botanicalImage, alt: product.botanicalImageAlt },
+  knee: { src: '/vana/knee.jpg', alt: 'A person in beige clothes seated and holding their knee in soft light' },
+  closing: { src: '/vana/product-closing.jpg', alt: 'Rasnadi Modak Leha pack by Vana resting on a stone beside fresh flowers' },
+}
+
+export const content = {
+  announcement: 'Ancient wisdom. Modern wellness.',
+  announcementSide: 'Delivery details coming soon',
+  headerNote: 'Rooted in Ayurveda, made for you',
+  nav: { home: 'Home', product: 'The product', story: 'Our story', contact: 'Contact' },
+  hero: {
+    eyebrow: 'ANCIENT WISDOM. MODERN WELLNESS.',
+    titleLine1: 'Rooted in Ayurveda.',
+    titleLine2: 'Made for you.',
+    text: 'Traditional Ayurvedic formulation for joint pain and better mobility.',
+    cta: 'Explore Now',
+    ctaNote: 'One formulation. Made with care.',
+    sideCaption: 'RASNADI MODAK LEHA · 01/01',
+    footnote: 'TRADITIONAL AYURVEDIC CARE',
+    stamp: ['ROOTED IN', 'AYURVEDA'],
+  },
+  herbs: {
+    title: 'The goodness of trusted Ayurvedic herbs',
+    items: [
+      { icon: 'leaf', label: 'Natural Ingredients' },
+      { icon: 'flower', label: 'Traditional Formulation' },
+      { icon: 'sprout', label: 'Backed by Ayurveda' },
+    ] as const,
+  },
+  benefits: {
+    title: 'For better joint comfort and mobility.',
+    items: [
+      { icon: 'ease', label: 'Helps reduce joint pain' },
+      { icon: 'flex', label: 'Supports flexibility' },
+      { icon: 'walk', label: 'Improves daily movement' },
+    ] as const,
+  },
+  productSection: {
+    addToBag: 'Add to bag',
+  },
+  closing: 'Back to balance. Naturally.',
+  story: {
+    eyebrow: 'Our story',
+    title: 'Rooted in Ayurveda.',
+    titleEm: 'Made for you.',
+    lines:
+      'Vana is inspired by the time-honoured wisdom of Ayurveda. We bring traditional formulations to everyday life with care and respect for the knowledge behind them. Our aim is simple: thoughtful Ayurvedic care, presented clearly.',
+  },
+  footerTagline: 'Ancient wisdom. Modern wellness.',
+  footerDisclaimer:
+    'This is an Ayurvedic proprietary medicine. Results may vary from person to person. Consult a qualified practitioner before use.',
 }
 
 export const faqs = [
   {
-    question: 'What is inside The Daily Ritual?',
+    question: 'What is Rasnadi Modak Leha?',
     answer:
-      'The verified ingredient list and product composition will be added here once supplied by the brand.',
+      'A traditional Ayurvedic leha (herbal paste) for joint pain and back pain. Ingredients and dosage are as printed on the pack.',
   },
   {
     question: 'How should I use the product?',
     answer:
-      'Please follow the directions on the final, approved product packaging. Usage instructions are pending client confirmation.',
+      'Use as directed by an Ayurvedic physician and read the label before use.',
   },
   {
     question: 'When will my order arrive?',
@@ -36,4 +97,4 @@ export const faqs = [
 ]
 
 export const demoNote =
-  'Demo preview: brand, product, price, imagery and policy details are placeholders pending client approval.'
+  'Demo preview: price, pack size and policy details are placeholders pending client approval.'

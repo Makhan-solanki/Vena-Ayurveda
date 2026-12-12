@@ -7,7 +7,7 @@ type Cart = {
   add: (quantity?: number) => void
   setQuantity: (quantity: number) => void
   remove: () => void
-  subtotal: number
+  subtotal: number | null
 }
 
 const CartContext = createContext<Cart | null>(null)
@@ -43,7 +43,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setQuantity: (amount) =>
         setQuantityState(Number.isInteger(amount) ? Math.max(0, amount) : 0),
       remove: () => setQuantityState(0),
-      subtotal: quantity * product.price,
+      subtotal: product.price === null ? null : quantity * product.price,
     }),
     [quantity],
   )

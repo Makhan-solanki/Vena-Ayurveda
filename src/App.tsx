@@ -14,8 +14,8 @@ function Storefront() {
 
   useEffect(() => {
     const titles: Record<string, string> = {
-      '/': 'Vana — A more mindful everyday',
-      '/product': 'The Daily Ritual — Vana',
+      '/': 'Vana — Rasnadi Modak Leha | Ayurvedic care for joints',
+      '/product': 'Rasnadi Modak Leha — Vana',
       '/about': 'Our story — Vana',
       '/contact': 'Contact — Vana',
       '/checkout': 'Checkout — Vana',

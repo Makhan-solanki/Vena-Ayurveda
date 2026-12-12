@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useCart } from './CartContext'
-import { demoNote, faqs, product } from './data'
+import { content, demoNote, faqs, images, product } from './data'
 
 export function BrandMark() {
   return (
@@ -20,8 +20,8 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
   return (
     <>
       <div className="announcement">
-        <span>A slower, more intentional ritual starts here</span>
-        <span className="announcement-side">Delivery details coming soon <span aria-hidden="true">↗</span></span>
+        <span>{content.announcement}</span>
+        <span className="announcement-side">{content.announcementSide} <span aria-hidden="true">↗</span></span>
       </div>
       <header className="site-header">
         <button
@@ -35,13 +35,13 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
         </button>
         <BrandMark />
         <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-          <NavLink to="/" end onClick={() => setMenuOpen(false)}>Home</NavLink>
-          <NavLink to="/product" onClick={() => setMenuOpen(false)}>The ritual</NavLink>
-          <NavLink to="/about" onClick={() => setMenuOpen(false)}>Our story</NavLink>
-          <NavLink to="/contact" onClick={() => setMenuOpen(false)}>Contact</NavLink>
+          <NavLink to="/" end onClick={() => setMenuOpen(false)}>{content.nav.home}</NavLink>
+          <NavLink to="/product" onClick={() => setMenuOpen(false)}>{content.nav.product}</NavLink>
+          <NavLink to="/about" onClick={() => setMenuOpen(false)}>{content.nav.story}</NavLink>
+          <NavLink to="/contact" onClick={() => setMenuOpen(false)}>{content.nav.contact}</NavLink>
         </nav>
         <div className="header-actions">
-          <span className="header-note">Rooted in nature, made for now</span>
+          <span className="header-note">{content.headerNote}</span>
           <button className="cart-button" type="button" onClick={onOpenCart} aria-label={`Open bag, ${quantity} items`}>
             <Icon name="bag" />
             <span>Bag</span>
@@ -53,7 +53,9 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
   )
 }
 
-export function Icon({ name }: { name: 'bag' | 'menu' | 'close' | 'arrow' | 'leaf' | 'plus' | 'minus' | 'check' }) {
+export type IconName = 'bag' | 'menu' | 'close' | 'arrow' | 'leaf' | 'plus' | 'minus' | 'check' | 'flower' | 'sprout' | 'ease' | 'flex' | 'walk'
+
+export function Icon({ name }: { name: IconName }) {
   const paths: Record<typeof name, ReactNode> = {
     bag: <><path d="M5 8h14l1 13H4L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></>,
     menu: <><path d="M4 7h16M4 12h16M4 17h16" /></>,
@@ -63,6 +65,11 @@ export function Icon({ name }: { name: 'bag' | 'menu' | 'close' | 'arrow' | 'lea
     plus: <><path d="M12 5v14M5 12h14" /></>,
     minus: <path d="M5 12h14" />,
     check: <path d="m5 12 4 4L19 6" />,
+    flower: <><circle cx="12" cy="12" r="2.2" />{[0, 72, 144, 216, 288].map((angle) => <path key={angle} transform={`rotate(${angle} 12 12)`} d="M12 9.6c-1.5-2.2-1.3-5 0-6.3 1.3 1.3 1.5 4.1 0 6.3Z" />)}</>,
+    sprout: <><path d="M12 21v-9" /><path d="M12 12c0-4-3-6.5-7-6.5 0 4 3 6.5 7 6.5Z" /><path d="M12 10c0-3.6 2.6-5.8 7-5.8 0 3.6-2.6 5.8-7 5.8Z" /></>,
+    ease: <><path d="M3 9c3-3 6-3 9 0s6 3 9 0" /><path d="M3 15c3-3 6-3 9 0s6 3 9 0" /></>,
+    flex: <><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" /><path d="M19.5 4.5v4h-4" /></>,
+    walk: <><circle cx="13.5" cy="4.5" r="1.6" /><path d="M12.5 8.5 11 14l3 2.5V21" /><path d="M11 14l-2.5 7" /><path d="M12.5 8.5l-3.5 2-1 3.5" /><path d="M12.5 8.5l2 3.5H18" /></>,
   }
   return <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
@@ -73,12 +80,12 @@ export function Footer() {
       <div className="footer-main">
         <div className="footer-brand">
           <BrandMark />
-          <p>Ancient wisdom, thoughtfully<br />reimagined for everyday living.</p>
-          <span className="footer-note">An original demo brand identity. Final brand details to be confirmed.</span>
+          <p>{content.footerTagline}</p>
+          <span className="footer-note">{content.footerDisclaimer}</span>
         </div>
         <div className="footer-column">
           <h3>Explore</h3>
-          <Link to="/product">The Daily Ritual</Link>
+          <Link to="/product">{product.name}</Link>
           <Link to="/about">Our story</Link>
           <Link to="/contact">Get in touch</Link>
         </div>
@@ -90,15 +97,15 @@ export function Footer() {
         </div>
         <div className="footer-column">
           <h3>Stay in the know</h3>
-          <p>Notes on rituals, ingredients and living well.</p>
-          <a className="footer-social" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram <span>↗</span></a>
-          <a className="footer-social" href="https://www.pinterest.com/" target="_blank" rel="noreferrer">Pinterest <span>↗</span></a>
+          <p>Notes on Ayurveda and everyday wellbeing.</p>
+          <a className="footer-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
+          <a className="footer-social" href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest <span>↗</span></a>
         </div>
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Vana. A client-demo concept.</span>
         <span>Privacy · Terms <span className="footer-placeholder">(policies pending)</span></span>
-        <span>Made with intention <span aria-hidden="true">✳</span></span>
+        <span>Made with care <span aria-hidden="true">✳</span></span>
       </div>
     </footer>
   )
@@ -106,9 +113,8 @@ export function Footer() {
 
 export function ProductArt({ variant = 'large' }: { variant?: 'large' | 'small' }) {
   return (
-    <div className={`product-art product-art-${variant}`} role="img" aria-label="Unbranded amber bottle shown as placeholder product photography">
-      <img className="product-photo" src={product.image} alt="" />
-      <span className="art-caption">UNBRANDED STOCK IMAGE · DEMO</span>
+    <div className={`product-art product-art-${variant}`}>
+      <img className="product-photo" src={product.image} alt={product.imageAlt} loading="lazy" decoding="async" />
     </div>
   )
 }
@@ -118,17 +124,17 @@ export function ProductCard({ onAdd }: { onAdd: () => void }) {
     <article className="product-card">
       <Link to="/product" className="product-card-image" aria-label={`View ${product.name}`}>
         <ProductArt />
-        <span className="product-tag">ONE DAILY RITUAL</span>
+        <span className="product-tag">{product.badge.toUpperCase()}</span>
       </Link>
       <div className="product-card-info">
         <div>
           <span className="eyebrow">{product.label}</span>
           <h3><Link to="/product">{product.name}</Link></h3>
-          <p className="product-card-copy">A placeholder product concept, ready for your story.</p>
+          <p className="product-card-copy">{product.description}</p>
         </div>
         <div className="product-card-bottom">
-          <span className="price">{formatPrice(product.price)} <s>{formatPrice(product.compareAtPrice)}</s></span>
-          <button className="round-add" type="button" onClick={onAdd} aria-label="Add The Daily Ritual to bag"><Icon name="plus" /></button>
+          <span className="price">{formatPrice(product.price)}</span>
+          <button className="round-add" type="button" onClick={onAdd} aria-label={`Add ${product.name} to bag`}><Icon name="plus" /></button>
         </div>
       </div>
     </article>
@@ -138,25 +144,25 @@ export function ProductCard({ onAdd }: { onAdd: () => void }) {
 export function ProductGallery() {
   const [active, setActive] = useState(0)
   const views = [
-    { label: 'Product image', kind: 'art' },
-    { label: 'Product detail', kind: 'detail' },
-    { label: 'Botanical detail', kind: 'botanical' },
+    { label: 'Product pack from above', kind: 'art' },
+    { label: 'Product pack with herbs', kind: 'detail' },
+    { label: 'Ayurvedic herbs', kind: 'botanical' },
   ]
   return (
     <div className="gallery">
       <div className={`gallery-main gallery-${views[active].kind}`}>
         {views[active].kind === 'art'
           ? <ProductArt />
-          : <img src={views[active].kind === 'detail' ? product.image : product.botanicalImage} alt={views[active].label} />}
+          : <img src={views[active].kind === 'detail' ? images.hero.src : product.botanicalImage} alt={views[active].kind === 'detail' ? images.hero.alt : product.botanicalImageAlt} className={`gallery-photo-${views[active].kind}`} />}
         <span className="gallery-index">0{active + 1} / 03</span>
       </div>
       <div className="gallery-thumbs" aria-label="Product gallery">
         {views.map((view, index) => (
           <button key={view.kind} className={`gallery-thumb${active === index ? ' active' : ''}`} type="button" aria-label={`Show ${view.label}`} aria-pressed={active === index} onClick={() => setActive(index)}>
-            {index === 0 ? <ProductArt variant="small" /> : <img src={index === 1 ? product.image : product.botanicalImage} alt="" />}
+            {index === 0 ? <ProductArt variant="small" /> : <img src={index === 1 ? images.hero.src : product.botanicalImage} alt="" loading="lazy" />}
           </button>
         ))}
-        <span className="gallery-note">Imagery shown for design preview</span>
+        <span className="gallery-note">Pack imagery for preview</span>
       </div>
     </div>
   )
@@ -244,8 +250,8 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
           <div className="cart-empty">
             <span className="empty-flower" aria-hidden="true">✳</span>
             <h3>Your bag is taking a breath.</h3>
-            <p>Your daily ritual is just around the corner.</p>
-            <Link className="button button-dark" to="/product" onClick={onClose}>Discover the ritual <Icon name="arrow" /></Link>
+            <p>{product.name} is just around the corner.</p>
+            <Link className="button button-dark" to="/product" onClick={onClose}>Discover the product <Icon name="arrow" /></Link>
           </div>
         ) : (
           <>
@@ -276,7 +282,9 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
   )
 }
 
-export function formatPrice(amount: number) {
+export function formatPrice(amount: number | null) {
+  // TODO: client se price confirm karna hai (until then a placeholder is shown)
+  if (amount === null) return '₹ —'
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount)
 }
 

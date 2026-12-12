@@ -2,101 +2,79 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from './CartContext'
-import { FAQ, formatPrice, Icon, ProductArt, ProductCard, ProductGallery, Testimonials } from './components'
-import { faqs, product } from './data'
+import { FAQ, formatPrice, Icon, ProductArt, ProductGallery } from './components'
+import { content, faqs, images, product } from './data'
 
 export function HomePage({ onAdd }: { onAdd: () => void }) {
+  const { hero, herbs, benefits } = content
   return (
     <main>
       <section className="home-hero">
         <div className="hero-copy">
-          <span className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> A MORE MINDFUL EVERYDAY</span>
-          <h1>Rooted in wisdom.<br /><em>Made for now.</em></h1>
-          <p>Small, thoughtful rituals. A little more room to feel like yourself.</p>
+          <span className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> {hero.eyebrow}</span>
+          <h1>{hero.titleLine1}<br /><em>{hero.titleLine2}</em></h1>
+          <p>{hero.text}</p>
           <div className="hero-actions">
-            <Link className="button button-cream" to="/product">Meet your ritual <Icon name="arrow" /></Link>
-            <span>One product. Made with intention.</span>
+            <a className="button button-cream" href="#the-product">{hero.cta} <Icon name="arrow" /></a>
+            <span>{hero.ctaNote}</span>
           </div>
-          <div className="hero-footnote"><span>01</span> AN EVERYDAY MOMENT, REIMAGINED</div>
+          <div className="hero-footnote"><span>01</span> {hero.footnote}</div>
         </div>
         <div className="hero-visual">
-          <ProductArt />
-          <span className="hero-side-caption">A RITUAL TO CALL YOUR OWN · 01/01</span>
-          <span className="hero-stamp"><Icon name="leaf" /> <span>ROOTED IN<br />NATURE</span></span>
+          <img className="hero-product" src={images.hero.src} alt={images.hero.alt} width={1404} height={964} fetchPriority="high" decoding="async" />
+          <span className="hero-side-caption">{hero.sideCaption}</span>
+          <span className="hero-stamp"><Icon name="leaf" /> <span>{hero.stamp[0]}<br />{hero.stamp[1]}</span></span>
         </div>
-        <a className="scroll-cue" href="#the-ritual"><span /> SCROLL TO DISCOVER</a>
+        <a className="scroll-cue" href="#herbs"><span /> SCROLL TO DISCOVER</a>
       </section>
 
-      <section className="introduction section-pad">
-        <span className="eyebrow">A gentler kind of everyday</span>
-        <p>Not another thing to do.<br /><em>A moment to come back to.</em></p>
-        <span className="intro-mark" aria-hidden="true">✳</span>
+      <section className="herbs-section section-pad" id="herbs">
+        <div className="herbs-copy">
+          <h2>{herbs.title}</h2>
+          <ul className="line-icon-list herbs-list">
+            {herbs.items.map((item) => (
+              <li key={item.label}><span className="line-icon"><Icon name={item.icon} /></span><span>{item.label}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div className="herbs-image">
+          <img src={images.herbs.src} alt={images.herbs.alt} width={560} height={788} loading="lazy" decoding="async" />
+        </div>
       </section>
 
-      <section className="featured section-pad" id="the-ritual">
-        <div className="section-heading">
-          <div><span className="eyebrow">The one to begin with</span><h2>One ritual.<br /><em>Room to make it yours.</em></h2></div>
-          <Link className="text-link" to="/product">Discover the details <Icon name="arrow" /></Link>
+      <section className="joint-benefits section-pad" id="benefits">
+        <div className="joint-benefits-copy">
+          <h2>{benefits.title}</h2>
+          <ul className="line-icon-list joint-benefit-list">
+            {benefits.items.map((item) => (
+              <li key={item.label}><span className="line-icon"><Icon name={item.icon} /></span><span>{item.label}</span></li>
+            ))}
+          </ul>
         </div>
-        <div className="featured-grid">
-          <div className="featured-note">
-            <span className="feature-number">01 / 01</span>
-            <p>A considered little addition to the rhythm you already have.</p>
-            <div className="feature-rule" />
-            <span className="feature-note-small">The details, ingredients and directions shown here are awaiting brand confirmation.</span>
-            <Link className="text-link" to="/about">Get to know Vana <Icon name="arrow" /></Link>
+        <div className="joint-benefits-image">
+          <img src={images.knee.src} alt={images.knee.alt} width={654} height={788} loading="lazy" decoding="async" />
+        </div>
+      </section>
+
+      <section className="product-feature section-pad" id="the-product">
+        <div className="product-feature-image">
+          <img src={images.flatlay.src} alt={images.flatlay.alt} width={1320} height={964} loading="lazy" decoding="async" />
+        </div>
+        <div className="product-feature-info">
+          <span className="eyebrow">{product.label}</span>
+          <h2>{product.name}</h2>
+          <span className="product-badge">{product.badge}</span>
+          <p className="product-feature-line">{product.description}</p>
+          {/* TODO: client se price confirm karna hai */}
+          <div className="detail-price"><strong>{formatPrice(product.price)}</strong><span>Price to be confirmed</span></div>
+          <div className="product-feature-specs">
+            <p>{product.size}</p>
+            <p>{product.usageNote}</p>
           </div>
-          <ProductCard onAdd={onAdd} />
+          <button className="button button-dark" type="button" onClick={onAdd}>{content.productSection.addToBag} <Icon name="bag" /></button>
+          <p className="product-feature-caution">{product.caution}</p>
+          <Link className="text-link" to="/product">View product details <Icon name="arrow" /></Link>
         </div>
-      </section>
-
-      <section className="benefits section-pad">
-        <div className="benefits-intro">
-          <span className="eyebrow">A ritual, not a rush</span>
-          <h2>Wellbeing can<br />start with <em>a pause.</em></h2>
-          <p>We believe the everyday deserves care. Vana is a place for thoughtful routines, transparent details and a little more intention.</p>
-        </div>
-        <div className="benefit-list">
-          <article className="benefit-item"><span className="benefit-icon"><Icon name="leaf" /></span><div><span className="eyebrow">01 · Rooted</span><h3>Inspired by a living tradition</h3><p>Our point of view begins with respect for Ayurveda and the knowledge carried through generations.</p></div></article>
-          <article className="benefit-item"><span className="benefit-icon">✳</span><div><span className="eyebrow">02 · Considered</span><h3>Clarity before claims</h3><p>Ingredient and product information should be easy to understand—and always confirmed, never assumed.</p></div></article>
-          <article className="benefit-item"><span className="benefit-icon">↗</span><div><span className="eyebrow">03 · Everyday</span><h3>Space for your own rhythm</h3><p>A simple invitation to make a moment your own, without asking your routine to be perfect.</p></div></article>
-        </div>
-      </section>
-
-      <section className="ingredient-feature section-pad">
-        <div className="ingredient-image">
-          <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1100&q=85" alt="Close-up of a leaf in soft natural light" loading="lazy" />
-          <span className="image-index">A NOTE ON INGREDIENTS · 01</span>
-        </div>
-        <div className="ingredient-copy">
-          <span className="eyebrow">Honest by nature</span>
-          <h2>Every ingredient<br />has <em>a story.</em></h2>
-          <p>That story deserves to be told with care. The verified ingredient list and sourcing details will be shared here once confirmed by the brand.</p>
-          <div className="pending-detail"><Icon name="leaf" /><span>Ingredient & sourcing information<br /><strong>Awaiting client confirmation</strong></span></div>
-          <Link className="text-link" to="/product#ingredients">View product details <Icon name="arrow" /></Link>
-        </div>
-      </section>
-
-      <section className="brand-values section-pad">
-        <div className="values-heading">
-          <span className="eyebrow">The Vana point of view</span>
-          <h2>Care is in<br /><em>the details.</em></h2>
-          <p>We want to earn trust with the things that matter: openness, thoughtfulness and the care behind every choice.</p>
-          <Link className="button button-outline" to="/about">A little about us <Icon name="arrow" /></Link>
-        </div>
-        <div className="values-grid">
-          <article><span>01</span><h3>Thoughtful sourcing</h3><p>Partner and origin details will be shared once verified by the brand.</p><span className="value-divider" /></article>
-          <article><span>02</span><h3>Quality with care</h3><p>Manufacturing and quality standards are placeholders pending approved details.</p><span className="value-divider" /></article>
-          <article><span>03</span><h3>Nothing to hide</h3><p>Clear product facts, transparent policies and no unverified promises.</p><span className="value-divider" /></article>
-        </div>
-      </section>
-
-      <Testimonials />
-
-      <section className="quality-strip">
-        <div className="quality-mark">✳</div>
-        <div><span className="eyebrow">Trust is a practice</span><p>We’ll share the details that matter—once they’re verified.</p></div>
-        <span className="quality-placeholder">CERTIFICATIONS & QUALITY DETAILS PENDING</span>
       </section>
 
       <section className="home-faq section-pad">
@@ -104,11 +82,14 @@ export function HomePage({ onAdd }: { onAdd: () => void }) {
         <FAQ items={faqs.slice(0, 3)} />
       </section>
 
-      <section className="closing-cta">
-        <span className="eyebrow eyebrow-light">One small beginning</span>
-        <h2>Make room for<br /><em>your own ritual.</em></h2>
-        <Link className="button button-cream" to="/product">Explore The Daily Ritual <Icon name="arrow" /></Link>
-        <span className="closing-flower" aria-hidden="true">✳</span>
+      <section className="closing-balance">
+        <div className="closing-balance-image">
+          <img src={images.closing.src} alt={images.closing.alt} width={830} height={788} loading="lazy" decoding="async" />
+        </div>
+        <div className="closing-balance-copy">
+          <h2>{content.closing}</h2>
+          <span className="ornament-divider" aria-hidden="true"><span /></span>
+        </div>
       </section>
     </main>
   )
@@ -118,17 +99,19 @@ export function ProductPage({ onAdd, onBuyNow }: { onAdd: (quantity?: number) =>
   const [quantity, setQuantity] = useState(1)
   return (
     <main className="inner-page">
-      <div className="breadcrumbs"><Link to="/">Home</Link><span>/</span><span>The Daily Ritual</span></div>
+      <div className="breadcrumbs"><Link to="/">Home</Link><span>/</span><span>{product.name}</span></div>
       <section className="product-detail">
         <ProductGallery />
         <div className="product-detail-copy">
-          <span className="eyebrow">A Vana everyday ritual</span>
+          <span className="eyebrow">{product.label}</span>
           <h1>{product.name}</h1>
-          <p className="product-subtitle">A considered addition to your everyday routine.</p>
-          <div className="review-summary"><span className="review-stars" aria-label="Reviews coming soon">✳ ✳ ✳ ✳ ✳</span><span>Customer stories coming soon</span></div>
-          <div className="detail-price"><strong>{formatPrice(product.price)}</strong><s>{formatPrice(product.compareAtPrice)}</s><span>Demo price</span></div>
-          <p className="product-description">{product.description}</p>
-          <div className="detail-spec"><span>Format & size</span><strong>{product.size}</strong></div>
+          <span className="product-badge">{product.badge}</span>
+          <p className="product-subtitle">{product.description}</p>
+          {/* TODO: client se price confirm karna hai */}
+          <div className="detail-price"><strong>{formatPrice(product.price)}</strong><span>Price to be confirmed</span></div>
+          <p className="product-description">{product.usageNote}</p>
+          <div className="detail-spec"><span>Format</span><strong>{product.format}</strong></div>
+          <div className="detail-spec detail-spec-next"><span>Pack size</span><strong>{product.packSize}</strong></div>
           <div className="buy-row">
             <div className="quantity-control" aria-label="Choose quantity">
               <button type="button" aria-label="Decrease quantity" onClick={() => setQuantity((value) => Math.max(1, value - 1))}><Icon name="minus" /></button>
@@ -139,10 +122,11 @@ export function ProductPage({ onAdd, onBuyNow }: { onAdd: (quantity?: number) =>
           </div>
           <button className="button button-outline full-button buy-now" type="button" onClick={() => onBuyNow(quantity)}>Buy now <Icon name="arrow" /></button>
           <p className="demo-checkout-inline">Demo only · No payment taken</p>
+          <p className="product-feature-caution">{product.caution}</p>
           <div className="product-highlights">
-            <div><Icon name="check" /><span>Product facts pending approval</span></div>
-            <div><Icon name="check" /><span>Clear ingredients, once confirmed</span></div>
-            <div><Icon name="check" /><span>Secure checkout integration not enabled</span></div>
+            <div><Icon name="check" /><span>Traditional Ayurvedic formulation</span></div>
+            <div><Icon name="check" /><span>{product.usageNote}</span></div>
+            <div><Icon name="check" /><span>Demo checkout · no payment taken</span></div>
           </div>
         </div>
       </section>
@@ -151,25 +135,20 @@ export function ProductPage({ onAdd, onBuyNow }: { onAdd: (quantity?: number) =>
         <div className="product-story-copy">
           <span className="eyebrow">The details matter</span>
           <h2>Made clear.<br /><em>Never assumed.</em></h2>
-          <p>Product composition, ingredient properties and sourcing information will be added from client-approved materials. We won’t fill in the blanks with guesses.</p>
+          <p>{product.usageNote} {product.caution}</p>
         </div>
         <div className="product-facts">
-          <div><span>Ingredients & composition</span><strong>Details awaiting confirmation</strong></div>
-          <div><span>Directions for use</span><strong>Please refer to approved pack directions</strong></div>
-          <div><span>Net quantity / format</span><strong>Client details pending</strong></div>
-          <div><span>Manufacturing & quality</span><strong>Verified details to be added</strong></div>
-          <div><span>Storage & shelf life</span><strong>Refer to final product packaging</strong></div>
+          <div><span>Ingredients & composition</span><strong>As printed on the pack</strong></div>
+          <div><span>Directions for use</span><strong>As directed by an Ayurvedic physician</strong></div>
+          <div><span>Format</span><strong>{product.format}</strong></div>
+          <div><span>Pack size</span><strong>{product.packSize}</strong></div>
+          <div><span>Storage & shelf life</span><strong>Refer to the pack</strong></div>
         </div>
       </section>
 
       <section className="product-note">
         <ProductArt />
-        <div><span className="eyebrow">A note before you begin</span><p>This product page is a design preview. Please wait for client-approved product information before relying on any details.</p></div>
-      </section>
-
-      <section className="product-reviews section-pad">
-        <div><span className="eyebrow">Customer reviews</span><h2>Real voices,<br /><em>when they’re ready.</em></h2></div>
-        <div className="reviews-empty"><span className="review-stars" aria-label="Reviews coming soon">✳ ✳ ✳ ✳ ✳</span><p>Verified customer feedback will appear here once it’s available and approved for sharing.</p><span>NO REVIEWS PUBLISHED YET</span></div>
+        <div><span className="eyebrow">A note before you begin</span><p>{content.footerDisclaimer}</p></div>
       </section>
 
       <section className="product-faq section-pad">
@@ -185,13 +164,13 @@ export function AboutPage() {
     <main className="inner-page about-page">
       <section className="about-hero">
         <div className="about-hero-copy">
-          <span className="eyebrow">A story still taking shape</span>
-          <h1>Old wisdom.<br /><em>A new way to live it.</em></h1>
-          <p>Vana is a concept built around a simple thought: a little more intention can make an everyday moment feel like your own.</p>
+          <span className="eyebrow">{content.story.eyebrow}</span>
+          <h1>{content.story.title}<br /><em>{content.story.titleEm}</em></h1>
+          <p>{content.story.lines}</p>
           <span className="about-hero-caption">BRAND STORY · CLIENT DETAILS TO COME</span>
         </div>
         <div className="about-hero-image">
-          <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1200&q=88" alt="A botanical leaf illuminated by gentle daylight" />
+          <img src={images.herbs.src} alt={images.herbs.alt} />
           <span className="image-stamp">V<br /><small>01</small></span>
         </div>
       </section>
@@ -204,7 +183,7 @@ export function AboutPage() {
 
       <section className="about-editorial">
         <div className="editorial-image">
-          <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1100&q=85" alt="Green leaves growing in warm natural light" loading="lazy" />
+          <img src={images.flatlay.src} alt={images.flatlay.alt} loading="lazy" />
           <span className="image-index">A PRACTICE OF PAYING ATTENTION · 01</span>
         </div>
         <div className="editorial-copy">
@@ -225,7 +204,7 @@ export function AboutPage() {
       </section>
 
       <section className="about-sourcing">
-        <div className="sourcing-image"><img src="https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=1100&q=85" alt="Sunlit greenery" loading="lazy" /></div>
+        <div className="sourcing-image"><img src={images.hero.src} alt={images.hero.alt} loading="lazy" /></div>
         <div className="sourcing-copy">
           <span className="eyebrow">A promise of transparency</span>
           <h2>Know where it<br /><em>comes from.</em></h2>
@@ -239,7 +218,7 @@ export function AboutPage() {
         <article><span className="eyebrow">Our vision</span><p>A world where ancient knowledge is approached with care, and every person can make informed choices for their own routine.</p><span className="mission-placeholder">DEMO COPY · FINAL VISION TO BE APPROVED</span></article>
       </section>
 
-      <section className="closing-cta"><span className="eyebrow eyebrow-light">One small beginning</span><h2>Meet the ritual<br /><em>we’re starting with.</em></h2><Link className="button button-cream" to="/product">Discover The Daily Ritual <Icon name="arrow" /></Link><span className="closing-flower" aria-hidden="true">✳</span></section>
+      <section className="closing-cta"><span className="eyebrow eyebrow-light">One small beginning</span><h2>Meet the formulation<br /><em>we’re starting with.</em></h2><Link className="button button-cream" to="/product">Discover {product.name} <Icon name="arrow" /></Link><span className="closing-flower" aria-hidden="true">✳</span></section>
     </main>
   )
 }
@@ -289,7 +268,7 @@ export function ContactPage() {
           <div className="contact-detail"><span className="eyebrow">Customer care</span><a href="mailto:hello@example.com">hello@example.com <span>↗</span></a><p>Demo placeholder email · replace before launch</p></div>
           <div className="contact-detail"><span className="eyebrow">Hours</span><p>Support hours to be confirmed by the brand.</p></div>
           <div className="contact-detail" id="shipping"><span className="eyebrow">Shipping & returns</span><p>Delivery, returns and refund terms are pending client confirmation. Final policies will be linked here before launch.</p><Link className="text-link" to="/product">Browse the product <Icon name="arrow" /></Link></div>
-          <div className="contact-detail"><span className="eyebrow">Find us elsewhere</span><div className="social-links"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://www.pinterest.com/" target="_blank" rel="noreferrer">Pinterest ↗</a></div><p>Brand social handles to be confirmed.</p></div>
+          <div className="contact-detail"><span className="eyebrow">Find us elsewhere</span><div className="social-links"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a></div><p>Brand social handles to be confirmed.</p></div>
         </aside>
       </section>
       <section className="contact-faq section-pad"><div className="faq-intro"><span className="eyebrow">Before you write</span><h2>A few helpful<br /><em>answers.</em></h2></div><FAQ /></section>
@@ -315,7 +294,7 @@ export function CheckoutPage() {
         <section className="checkout-confirmation">
           <span className="confirmation-mark" aria-hidden="true">✓</span>
           <span className="eyebrow">Demo order complete</span>
-          <h1>Thank you for<br /><em>trying the ritual.</em></h1>
+          <h1>Thank you for<br /><em>trying the demo.</em></h1>
           <p>Your demo checkout is complete. No order was submitted and no payment or personal information was sent.</p>
           <span className="demo-order-reference">DEMO REFERENCE · VANA-DEMO</span>
           <Link className="button button-dark" to="/">Return to the homepage <Icon name="arrow" /></Link>
@@ -330,7 +309,7 @@ export function CheckoutPage() {
         <section className="checkout-empty">
           <span className="eyebrow">Your bag is empty</span>
           <h1>Nothing to check<br /><em>out just yet.</em></h1>
-          <p>Choose The Daily Ritual to preview the demo checkout.</p>
+          <p>Choose {product.name} to preview the demo checkout.</p>
           <Link className="button button-dark" to="/product">Explore the product <Icon name="arrow" /></Link>
         </section>
       </main>
@@ -349,7 +328,7 @@ export function CheckoutPage() {
       <div className="checkout-layout">
         <section className="checkout-form-column">
           <Link className="checkout-back" to="/product">← Continue shopping</Link>
-          <div className="checkout-heading"><span className="eyebrow">Delivery information</span><h1>Where should we<br /><em>send your ritual?</em></h1></div>
+          <div className="checkout-heading"><span className="eyebrow">Delivery information</span><h1>Where should we<br /><em>send your order?</em></h1></div>
           <form className="checkout-form" onSubmit={placeDemoOrder}>
             <div className="checkout-form-section">
               <h2>Contact</h2>
@@ -385,7 +364,7 @@ export function CheckoutPage() {
           <div className="checkout-product">
             <div className="checkout-product-image"><ProductArt variant="small" /><span>{quantity}</span></div>
             <div><h2>{product.name}</h2><span className="eyebrow">{product.label}</span></div>
-            <strong>{formatPrice(product.price * quantity)}</strong>
+            <strong>{formatPrice(product.price === null ? null : product.price * quantity)}</strong>
           </div>
           <div className="checkout-totals">
             <div><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div>
